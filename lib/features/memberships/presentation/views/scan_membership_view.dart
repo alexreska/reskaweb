@@ -60,7 +60,7 @@ class _ScanMembershipViewState extends State<ScanMembershipView> {
               border: Border.all(color: borderColor, width: 8),
               boxShadow: [
                 BoxShadow(
-                  color: borderColor.withOpacity(0.5),
+                  color: borderColor.withValues(alpha: 0.5),
                   spreadRadius: 12,
                   blurRadius: 30,
                 ),

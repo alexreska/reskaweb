@@ -109,7 +109,7 @@ class _ScanTicketViewState extends State<ScanTicketView> {
               border: Border.all(color: borderColor, width: 8),
               boxShadow: [
                 BoxShadow(
-                  color: borderColor.withOpacity(0.5),
+                  color: borderColor.withValues(alpha: 0.5),
                   spreadRadius: 12,
                   blurRadius: 30,
                 ),
@@ -274,7 +274,9 @@ class _ScanTicketViewState extends State<ScanTicketView> {
         details: data['message'],
       );
     } catch (e) {
-      showSnackBar(context, "Network error: $e", style: SnackBarStyle.error);
+      if (mounted) {
+        showSnackBar(context, "Network error: $e", style: SnackBarStyle.error);
+      }
     } finally {
       _isProcessing = false;
     }

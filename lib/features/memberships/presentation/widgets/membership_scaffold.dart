@@ -209,16 +209,16 @@ class _MembershipAwareShellScaffoldState
     return Theme(
       data: Theme.of(context).copyWith(
         navigationBarTheme: NavigationBarThemeData(
-          labelTextStyle: MaterialStateProperty.resolveWith((states) {
-            final isSelected = states.contains(MaterialState.selected);
+          labelTextStyle: WidgetStateProperty.resolveWith((states) {
+            final isSelected = states.contains(WidgetState.selected);
             return TextStyle(
               color: isSelected ? const Color(0xffd30000) : Colors.white,
               fontWeight: FontWeight.w500,
               fontSize: 12,
             );
           }),
-          iconTheme: MaterialStateProperty.resolveWith((states) {
-            final isSelected = states.contains(MaterialState.selected);
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            final isSelected = states.contains(WidgetState.selected);
             return IconThemeData(
               color: isSelected ? const Color(0xffd30000) : Colors.white,
               size: 24,

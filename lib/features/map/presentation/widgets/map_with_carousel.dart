@@ -103,13 +103,13 @@ class _MapWithCarouselState extends State<MapWithCarousel> {
           },
         ),
         BlocListener<RemoteSponsorsBloc, dynamic>(
-          listener: (_, __) => _maybeLoadMarkers(),
+          listener: (_, _) => _maybeLoadMarkers(),
         ),
         BlocListener<RemoteDiscoMecEventsBloc, dynamic>(
-          listener: (_, __) => _maybeLoadMarkers(),
+          listener: (_, _) => _maybeLoadMarkers(),
         ),
         BlocListener<RemoteLoyaltiesMecEventsBloc, dynamic>(
-          listener: (_, __) => _maybeLoadMarkers(),
+          listener: (_, _) => _maybeLoadMarkers(),
         ),
       ],
       child: BlocConsumer<MapMarkersCubit, MapMarkersState>(
@@ -182,8 +182,9 @@ class _MapWithCarouselState extends State<MapWithCarousel> {
                 myLocationButtonEnabled: false,
                 zoomControlsEnabled: true,
                 onMapCreated: (GoogleMapController controller) {
-                  if (!_controller.isCompleted)
+                  if (!_controller.isCompleted) {
                     _controller.complete(controller);
+                  }
                 },
                 style: mapStyleForBrightness(theme.brightness),
               ),
@@ -224,8 +225,9 @@ class _MapWithCarouselState extends State<MapWithCarousel> {
                         _animateToMarkerIndex(idx);
                       },
                       itemBuilder: (context, virtualIndex) {
-                        if (_markerEntities.isEmpty)
+                        if (_markerEntities.isEmpty) {
                           return const SizedBox.shrink();
+                        }
                         final index = virtualIndex % _markerEntities.length;
                         final m = _markerEntities[index];
                         return Padding(

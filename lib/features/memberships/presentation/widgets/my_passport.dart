@@ -9,12 +9,12 @@ class MyPassport extends StatelessWidget {
   final WpUserResponseEntity user;
   final PmproMembershipResponseEntity membership;
 
-  final Color cardBackgroundStart = const Color(0xffa80000);
-  final Color cardBackgroundEnd = const Color(0xffd30000);
-  final Color labelColor = Colors.white;
-  final Color accentColor = const Color(0xFFFFD100);
+  static const Color cardBackgroundStart = Color(0xffa80000);
+  static const Color cardBackgroundEnd = Color(0xffd30000);
+  static const Color labelColor = Colors.white;
+  static const Color accentColor = Color(0xFFFFD100);
 
-  MyPassport({super.key, required this.user, required this.membership});
+  const MyPassport({super.key, required this.user, required this.membership});
 
   @override
   Widget build(BuildContext context) {
@@ -58,8 +58,8 @@ class MyPassport extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      cardBackgroundStart.withOpacity(0.65),
-                      cardBackgroundEnd.withOpacity(0.65),
+                      cardBackgroundStart.withValues(alpha: 0.65),
+                      cardBackgroundEnd.withValues(alpha: 0.65),
                     ],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,

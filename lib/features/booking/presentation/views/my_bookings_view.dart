@@ -60,7 +60,7 @@ class _MyBookingsViewState extends State<MyBookingsView> {
     showDialog(
       context: context,
       barrierDismissible: true,
-      barrierColor: Colors.black.withOpacity(0.7),
+      barrierColor: Colors.black.withValues(alpha: 0.7),
       builder: (ctx) {
         return Dialog(
           backgroundColor: Colors.transparent,
@@ -68,7 +68,7 @@ class _MyBookingsViewState extends State<MyBookingsView> {
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.85),
+              color: Colors.black.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(18),
             ),
             child: Column(
@@ -216,10 +216,10 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: const Color(0xFFD30000).withOpacity(0.5),
+                        color: const Color(0xFFD30000).withValues(alpha: 0.5),
                         width: 1,
                       ),
                     ),
@@ -295,10 +295,10 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                                         vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: statusColor.withOpacity(0.15),
+                                        color: statusColor.withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
-                                          color: statusColor.withOpacity(0.7),
+                                          color: statusColor.withValues(alpha: 0.7),
                                         ),
                                       ),
                                       child: Text(

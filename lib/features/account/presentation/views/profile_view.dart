@@ -120,7 +120,7 @@ class _ProfileViewState extends State<ProfileView> {
                                   is CurrentMembershipFetched) {
                                 final membership = membershipState.data;
                                 final bool isVenue =
-                                    membership.id?.toString() == '5';
+                                    membership.id.toString() == '5';
 
                                 return Column(
                                   crossAxisAlignment:
@@ -316,9 +316,13 @@ class _ProfileViewState extends State<ProfileView> {
                     injector<PosthogAnalytics>().trackEvent(
                       'OpenDeleteAccountWeb',
                     );
-                    showSnackBar(context, l10n.deleteAccountPageOpened);
+                    if (mounted) {
+                      showSnackBar(context, l10n.deleteAccountPageOpened);
+                    }
                   } else {
-                    showSnackBar(context, l10n.errorOpeningWebPage);
+                    if (mounted) {
+                      showSnackBar(context, l10n.errorOpeningWebPage);
+                    }
                   }
                 } finally {
                   if (mounted) setState(() => _isDeleting = false);
