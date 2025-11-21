@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Security
+- **[CRITICAL]** Removed all hardcoded URLs from codebase
+  - Extracted hardcoded JWT API URL from `lib/core/network/auth_interceptor.dart` to `lib/core/constants/endpoints.dart` as `wpJwtApiUrl` constant
+  - Consolidated all presentation layer URLs (sign-in, membership card, event validation) to use `jetlagWebsiteBaseUrl` and `jetlagApiUrl` constants
+  - Affected files:
+    - `lib/features/authentication/presentation/views/sign_in_view.dart`
+    - `lib/features/memberships/presentation/views/scan_membership_view.dart`
+    - `lib/features/memberships/presentation/widgets/my_passport.dart`
+    - `lib/features/booking/presentation/views/scan_ticket_view.dart`
+    - `lib/features/events/presentation/views/loyalties/loyalties_list_view.dart`
+    - `lib/features/events/presentation/views/loyalties/loyalties_details_view.dart`
+  - Added regression test suite (`test/core/network/auth_interceptor_test.dart`) to prevent hardcoded URLs from being reintroduced
+  - This fix resolves **[CRITICAL-1]** and **[CRITICAL-3]** from the security audit
+
+### Notes
+- All URL constants are now centralized in `lib/core/constants/endpoints.dart` for easier environment switching and maintenance
+- Test coverage increased from 1 test to 12 tests (11 new tests for URL constant validation)
+
 ## v1.1.1 — 2025-08-26
 
 ### Type

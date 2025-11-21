@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:logger/logger.dart';
+import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/features/account/domain/entities/wp_user_response_entity.dart';
 import 'package:mobile/features/memberships/domain/entities/pmpro_membership_response_entity.dart';
 import 'package:mobile/injected_container.dart';
@@ -283,7 +284,7 @@ class MyPassport extends StatelessWidget {
                 ),
                 child: QrImageView(
                   data:
-                      "https://jetlagcrew.com/jetlag-membership-card/?u=${user.id}",
+                      "$jetlagWebsiteBaseUrl/jetlag-membership-card/?u=${user.id}",
                   version: QrVersions.auto,
                   size: qrSize,
                   backgroundColor: Colors.white,

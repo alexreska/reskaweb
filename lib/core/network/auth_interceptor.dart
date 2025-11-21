@@ -7,6 +7,7 @@ import 'package:mobile/injected_container.dart';
 import '../../features/authentication/data/source/local/jwt_local_service.dart';
 import '../../configs/errors/errors.dart';
 import '../../core/constants/dio_cache_options.dart';
+import '../../core/constants/endpoints.dart';
 import '../../core/resources/secure_storage.dart';
 
 @injectable
@@ -51,7 +52,7 @@ class AuthInterceptor extends Interceptor {
       }
 
       final dio = Dio(BaseOptions(
-        baseUrl: 'https://jetlagcrew.com/wp-json/jwt-auth/v1',
+        baseUrl: wpJwtApiUrl,
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
       ));

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:jetlag_widgets/jetlag_widgets.dart';
+import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/core/resources/data_state.dart';
 import 'package:mobile/core/utils/posthog_analytics.dart';
 import 'package:mobile/features/booking/presentation/cubit/booking_cubit.dart';
@@ -54,7 +55,7 @@ class _LoyaltiesDetailsViewState extends State<LoyaltiesDetailsView> {
 
   Future<Map<String, dynamic>?> fetchEventFull(int eventId) async {
     final url = Uri.parse(
-      'https://jetlagcrew.com/wp-json/jetlag/v1/event-full?event_id=$eventId',
+      '${jetlagApiUrl}event-full?event_id=$eventId',
     );
 
     final response = await http.get(url);

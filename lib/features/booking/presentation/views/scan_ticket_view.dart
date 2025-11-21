@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jetlag_widgets/jetlag_widgets.dart';
+import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/features/authentication/presentation/bloc/authentication/authentication_bloc.dart';
 import 'package:mobile/features/authentication/presentation/bloc/authentication/authentication_states.dart';
 import 'package:http/http.dart' as http;
@@ -246,7 +247,7 @@ class _ScanTicketViewState extends State<ScanTicketView> {
 
     try {
       final uri = Uri.parse(
-        'https://jetlagcrew.com/wp-json/jetlag/v1/validate-ticket',
+        '${jetlagApiUrl}validate-ticket',
       );
 
       final response = await http.post(

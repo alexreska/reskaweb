@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:jetlag_widgets/jetlag_widgets.dart';
 import 'package:http/http.dart' as http;
 
+import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/features/events/presentation/bloc/events/remote/remote_mec_events_event.dart';
 import 'package:mobile/features/events/presentation/bloc/events/remote/remote_mec_events_state.dart';
 import 'package:mobile/features/events/presentation/bloc/loyalties/remote_loyalties_mec_events_bloc.dart';
@@ -73,7 +74,7 @@ class _LoyaltiesListViewState extends State<LoyaltiesListView> with RouteAware {
   /// --------------------------------------------------------
   Future<int?> fetchSeats(int eventId) async {
     final url = Uri.parse(
-      "https://jetlagcrew.com/wp-json/jetlag/v1/event-full?event_id=$eventId",
+      "${jetlagApiUrl}event-full?event_id=$eventId",
     );
     final r = await http.get(url);
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jetlag_widgets/jetlag_widgets.dart';
+import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/core/utils/keyboard_utils.dart';
 import 'package:mobile/core/utils/posthog_analytics.dart';
 import 'package:mobile/features/authentication/presentation/bloc/authentication/authentication_bloc.dart';
@@ -155,7 +156,7 @@ class _SignInViewState extends State<SignInView> {
                             'Sign up Button Clicked',
                           );
                           launchUrl(
-                            Uri.parse('https://jetlagcrew.com/login/'),
+                            Uri.parse('$jetlagWebsiteBaseUrl/login/'),
                             mode: LaunchMode.inAppBrowserView,
                           );
                         },

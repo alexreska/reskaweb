@@ -1,4 +1,5 @@
 const String baseUrl = 'https://jetlagcrew.com/wp-json';
+const String jetlagWebsiteBaseUrl = 'https://jetlagcrew.com';
 const String mecApiUrl = '$baseUrl/mecexternal/v1/events';
 const String wpJwtApiUrl = '$baseUrl/jwt-auth/v1';
 const String pmproApiUrl = '$baseUrl/pmpro/v1';
