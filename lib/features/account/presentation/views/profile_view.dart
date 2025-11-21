@@ -312,17 +312,18 @@ class _ProfileViewState extends State<ProfileView> {
                     mode: LaunchMode.inAppWebView,
                   );
 
+                  // Check mounted immediately after async operation
+                  if (!mounted) return;
+
                   if (opened) {
                     injector<PosthogAnalytics>().trackEvent(
                       'OpenDeleteAccountWeb',
                     );
-                    if (mounted) {
-                      showSnackBar(context, l10n.deleteAccountPageOpened);
-                    }
+                    // ignore: use_build_context_synchronously
+                    showSnackBar(context, l10n.deleteAccountPageOpened);
                   } else {
-                    if (mounted) {
-                      showSnackBar(context, l10n.errorOpeningWebPage);
-                    }
+                    // ignore: use_build_context_synchronously
+                    showSnackBar(context, l10n.errorOpeningWebPage);
                   }
                 } finally {
                   if (mounted) setState(() => _isDeleting = false);
