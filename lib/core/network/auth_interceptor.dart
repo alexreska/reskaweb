@@ -156,6 +156,30 @@ class AuthInterceptor extends Interceptor {
 
     try {
       final token = await _jwtLocalService.getToken();
+      
+      // [CYBER OFFICER] Protocol: Validate token format before usage
+      if (token.isNotEmpty) {
+        final parts = token.split('.');
+        if (parts.length != 3) {
+          final logger = injector<Logger>();
+          logger.e('Security: Invalid JWT format detected (parts=${parts.length}). Aborting request and clearing session.');
+          
+          // Security Action: Invalidate session immediately
+          await _jwtLocalService.deleteToken();
+          try {
+            injector<SecureStorage>().deleteAll();
+          } catch (_) {}
+          
+          handler.reject(DioException(
+            requestOptions: options,
+            error: 'Security: Invalid JWT Token Format',
+            type: DioExceptionType.cancel,
+            message: 'Session validation failed. Please log in again.',
+          ));
+          return;
+        }
+      }
+
       final host = options.uri.host.toLowerCase();
       final isTrustedHost =
           host == 'jetlagcrew.com' || host.endsWith('.jetlagcrew.com');
