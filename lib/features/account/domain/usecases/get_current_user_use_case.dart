@@ -28,7 +28,7 @@ class GetCurrentUserUseCase {
       // and wrap them in a DataFailed state with JetLagException.
       // injector<Logger>().e('Exception in GetCurrentUserUseCase: $e');
       return DataFailed(JetLagException(
-          'GetCurrentUserUseCase Error: ${e.toString()}',
+          'Errore nel recupero profilo.',
           originalError: e));
     }
   }

@@ -235,7 +235,7 @@ class ErrorFactory {
         return JetLagException(
           _getLocalizedMessage(
             ErrorType.unknown,
-            'An unexpected error occurred: ${error.message}',
+            'Si è verificato un errore imprevisto. Riprova più tardi.',
           ),
           statusCode: error.response?.statusCode,
           type: ErrorType.unknown,
@@ -327,7 +327,7 @@ extension ErrorHandling on Exception {
       return ErrorFactory.fromDioException(this as DioException);
     } else {
       return JetLagException(
-        'An unexpected error occurred: ${toString()}',
+        'Si è verificato un errore imprevisto. Riprova più tardi.',
         type: ErrorType.unknown,
         originalError: this,
       );

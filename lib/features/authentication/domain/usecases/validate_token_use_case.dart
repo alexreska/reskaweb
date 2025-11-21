@@ -21,7 +21,7 @@ class ValidateTokenUseCase {
     } catch (e) {
       // Catch any other exceptions and wrap them
       return DataFailed(JetLagException(
-          'ValidateTokenUseCase Error: ${e.toString()}',
+          'Errore di validazione sessione.',
           originalError: e));
     }
   }

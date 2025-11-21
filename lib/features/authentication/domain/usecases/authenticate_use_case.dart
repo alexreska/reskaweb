@@ -23,7 +23,7 @@ class AuthenticateUseCase {
     } catch (e) {
       // Catch any other exceptions and wrap them
       return DataFailed(JetLagException(
-          'AuthenticateUseCase Error: ${e.toString()}',
+          'Errore durante l\'autenticazione. Riprova.',
           originalError: e));
     }
   }

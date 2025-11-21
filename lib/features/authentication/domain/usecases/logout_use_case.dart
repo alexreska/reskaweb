@@ -13,7 +13,7 @@ class LogoutUseCase {
       return DataSuccess(null);
     } catch (e) {
       // Catch any exceptions and wrap them
-      return DataFailed(JetLagException('LogoutUseCase Error: ${e.toString()}',
+      return DataFailed(JetLagException('Errore durante la disconnessione.',
           originalError: e));
     }
   }

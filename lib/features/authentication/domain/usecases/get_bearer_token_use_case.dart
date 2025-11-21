@@ -18,7 +18,7 @@ class GetBearerTokenUseCase {
     } catch (e) {
       // Catch any other exceptions and wrap them
       return DataFailed(JetLagException(
-          'GetBearerTokenUseCase Error: ${e.toString()}',
+          'Errore nel recupero della sessione.',
           originalError: e));
     }
   }
