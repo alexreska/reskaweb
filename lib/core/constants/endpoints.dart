@@ -5,3 +5,4 @@ const String pmproApiUrl = '$baseUrl/pmpro/v1';
 const String wpUsersApiUrl = '$baseUrl/wp/v2/users';
 const String wpRecoverPaswordApiUrl = '$baseUrl/custom/v1/account';
 const String membershipLevelApiUrl = '$baseUrl/custom/v1';
+const String jetlagApiUrl = '$baseUrl/jetlag/v1/';

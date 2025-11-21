@@ -113,7 +113,7 @@ Future<void> initializeDependencies() async {
   injector.registerSingleton<Dio>(
     Dio(
         EmulatorNetworkConfig.getDioOptions().copyWith(
-          baseUrl: "https://jetlagcrew.com/wp-json/jetlag/v1/",
+          baseUrl: jetlagApiUrl,
         ),
       )
       ..interceptors.addAll([

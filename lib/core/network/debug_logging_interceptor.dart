@@ -40,6 +40,28 @@ class DebugLoggingInterceptor extends Interceptor {
     return false;
   }
 
+  Map<String, dynamic> _sanitizeHeaders(Map<String, dynamic> headers) {
+    final sanitized = Map<String, dynamic>.from(headers);
+    if (sanitized.containsKey('Authorization')) {
+      sanitized['Authorization'] = '[REDACTED]';
+    }
+    return sanitized;
+  }
+
+  dynamic _sanitizeData(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      final sanitized = Map<String, dynamic>.from(data);
+      const sensitiveKeys = ['password', 'token', 'secret', 'access_token'];
+      for (final key in sensitiveKeys) {
+        if (sanitized.containsKey(key)) {
+          sanitized[key] = '[REDACTED]';
+        }
+      }
+      return sanitized;
+    }
+    return data;
+  }
+
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     if (!kDebugMode) {
@@ -62,9 +84,9 @@ class DebugLoggingInterceptor extends Interceptor {
 
     _logger.d('''
 🚀 REQUEST ${options.method} ${options.uri}
-Headers: ${options.headers}
+Headers: ${_sanitizeHeaders(options.headers)}
 Query: ${options.queryParameters.isEmpty ? '{}' : options.queryParameters}
-Data: ${options.data}
+Data: ${_sanitizeData(options.data)}
 ''');
     handler.next(options);
   }
@@ -107,7 +129,7 @@ Data: $truncated
     _logger.e('''
 ❌ ERROR ${err.response?.statusCode ?? '-'} ${req.method} ${req.uri}
 Type: ${err.type} | Msg: ${err.message}
-Body: ${err.response?.data}
+Body: ${_sanitizeData(err.response?.data)}
 ''');
     handler.next(err);
   }
