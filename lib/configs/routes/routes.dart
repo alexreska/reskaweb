@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jetlag_widgets/jetlag_widgets.dart';
-import 'package:logger/logger.dart';
 import 'package:jetlag_widgets/_/utils/double_tap_to_exit.dart';
 
 import 'package:mobile/features/authentication/presentation/views/forgot_password_view.dart';
@@ -32,7 +31,6 @@ import 'package:mobile/features/booking/presentation/views/my_bookings_view.dart
 import 'package:mobile/features/memberships/presentation/views/scan_membership_view.dart';
 import 'package:mobile/features/booking/presentation/views/scan_ticket_view.dart';
 
-import 'package:mobile/injected_container.dart';
 import 'package:mobile/l10n/generated/localizations.dart';
 
 class DTTEImpl extends StatelessWidget {
@@ -43,7 +41,6 @@ class DTTEImpl extends StatelessWidget {
   Widget build(BuildContext context) {
     return DoubleTapToExit(
       onSingleTap: () {
-        injector<Logger>().d('Single tap detected');
         showSnackBar(
           context,
           AppLocalizations.of(context)!.pressBackToExit,
@@ -51,7 +48,6 @@ class DTTEImpl extends StatelessWidget {
         );
       },
       onDoubleTap: () {
-        injector<Logger>().d('Double tap detected');
         SystemChannels.platform.invokeMethod('SystemNavigator.pop');
       },
       child: child,
@@ -245,12 +241,6 @@ List<RouteBase> routes(BuildContext context) {
                   const DTTEImpl(child: ScanTicketView()),
             ),
 
-            /// OLD: remove /scan-qr — no longer needed
-            // GoRoute(
-            //   path: '/scan-qr',
-            //   name: 'scan-qr',
-            //   builder: (context, state) => const DTTEImpl(child: ScanQrView()),
-            // ),
             GoRoute(
               path: '/forgot-password',
               builder: (context, state) =>

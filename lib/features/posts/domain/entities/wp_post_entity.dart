@@ -25,7 +25,6 @@ class WpPostEntity extends Equatable {
   final List<int> categories;
   final List<int> tags;
   final Map<String, dynamic> acf;
-  // final Map<String, dynamic> links; // Consider if _links is needed as a complex object or simplified
 
   const WpPostEntity({
     required this.id,
@@ -52,7 +51,6 @@ class WpPostEntity extends Equatable {
     required this.categories,
     required this.tags,
     required this.acf,
-    // required this.links,
   });
 
   @override
@@ -81,6 +79,5 @@ class WpPostEntity extends Equatable {
         categories,
         tags,
         acf,
-        // links,
       ];
 }

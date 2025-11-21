@@ -14,10 +14,7 @@ class GetCurrentUserUseCase {
       final dataState = await _wpUserRepository.getCurrentUserInfo(token);
 
       // Check if the repository call itself resulted in a DataFailed state
-      // This is important if the repository handles its own errors and returns DataFailed
       if (dataState is DataFailed) {
-        // Optionally log here or ensure repository does
-        // injector<Logger>().e('Repository returned DataFailed: ${dataState.exception}');
         return dataState; // Propagate DataFailed from repository
       }
 
@@ -26,7 +23,6 @@ class GetCurrentUserUseCase {
     } catch (e) {
       // Catch any other exceptions that might occur (e.g., network issues not caught by Dio in repo)
       // and wrap them in a DataFailed state with JetLagException.
-      // injector<Logger>().e('Exception in GetCurrentUserUseCase: $e');
       return DataFailed(JetLagException(
           'Errore nel recupero profilo.',
           originalError: e));

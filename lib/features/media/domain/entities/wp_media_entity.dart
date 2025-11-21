@@ -25,7 +25,6 @@ class WpMediaEntity extends Equatable {
   final Map<String, dynamic> mediaDetails;
   final int? post;
   final String sourceUrl;
-  // final Map<String, dynamic> links; // Consider if _links is needed
 
   const WpMediaEntity({
     required this.id,
@@ -52,7 +51,6 @@ class WpMediaEntity extends Equatable {
     required this.mediaDetails,
     this.post,
     required this.sourceUrl,
-    // required this.links,
   });
 
   @override
@@ -81,6 +79,5 @@ class WpMediaEntity extends Equatable {
         mediaDetails,
         post,
         sourceUrl,
-        // links,
       ];
 }

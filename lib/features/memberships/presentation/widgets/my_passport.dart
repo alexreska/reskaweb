@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import 'package:logger/logger.dart';
 import 'package:mobile/core/constants/endpoints.dart';
 import 'package:mobile/features/account/domain/entities/wp_user_response_entity.dart';
 import 'package:mobile/features/memberships/domain/entities/pmpro_membership_response_entity.dart';
-import 'package:mobile/injected_container.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 class MyPassport extends StatelessWidget {
@@ -29,8 +27,6 @@ class MyPassport extends StatelessWidget {
 
     // Foto molto grande stile airport badge
     final avatarSize = math.min(160.0, screenW * 0.45);
-
-    injector<Logger>().d('USER AVATAR = ${user.avatar}');
 
     final memberSince = _formatDate(membership.startDate);
 
