@@ -1,0 +1,298 @@
+name: Android Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number for manual release'
+        required: false
+        default: ''
+      deploy_to_playstore:
+        description: 'Deploy to Play Store after build'
+        required: false
+        default: true
+        type: boolean
+      track:
+        description: 'Play Store track (internal/alpha/beta/production)'
+        required: false
+        default: internal
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+
+permissions:
+  contents: write  # Required to create releases
+  packages: write  # Required for artifact uploads
+
+jobs:
+  version:
+    name: Determine Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.get_version.outputs.version }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Get version from pubspec, tag, or input
+        id: get_version
+        run: |
+          if [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == refs/tags/* ]]; then
+            VERSION="${{ github.ref_name }}"
+            VERSION="${VERSION#v}"
+          elif [[ -n "${{ github.event.inputs.version }}" ]]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION=$(grep 'version:' pubspec.yaml | awk '{print $2}' | tr -d "'")
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "🏷️ Version: $VERSION"
+
+  build-android:
+    name: Build Android Packages
+    runs-on: ubuntu-latest
+    needs: version
+    outputs:
+      apk-path: ${{ steps.build-info.outputs.apk-path }}
+      aab-path: ${{ steps.build-info.outputs.aab-path }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Decode Android keystore
+        run: |
+          echo "${{ secrets.ANDROID_RELEASE_KEY }}" | base64 -d > android/app/release-keystore.jks
+
+      - name: Create key.properties
+        run: |
+          echo "storeFile=release-keystore.jks" > android/key.properties
+          echo "keyAlias=upload" >> android/key.properties
+          echo "storePassword=${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyPassword=${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}" >> android/key.properties
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Build App Bundle (AAB)
+        run: flutter build appbundle --release
+
+      - name: Set build info
+        id: build-info
+        run: |
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+          AAB_PATH="build/app/outputs/bundle/release/app-release.aab"
+          echo "apk-path=$APK_PATH" >> $GITHUB_OUTPUT
+          echo "aab-path=$AAB_PATH" >> $GITHUB_OUTPUT
+
+      - name: Rename artifacts with version
+        run: |
+          VERSION=${{ needs.version.outputs.version }}
+          mkdir -p release-artifacts
+          cp build/app/outputs/flutter-apk/app-release.apk "release-artifacts/jetlag_mobile_${VERSION}.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "release-artifacts/jetlag_mobile_${VERSION}.aab"
+          
+          # Also copy mapping file if it exists
+          if [ -f "android/app/build/outputs/mapping/release/mapping.txt" ]; then
+            cp android/app/build/outputs/mapping/release/mapping.txt "release-artifacts/mapping_${VERSION}.txt"
+          elif [ -f "build/app/outputs/mapping/release/mapping.txt" ]; then
+            cp build/app/outputs/mapping/release/mapping.txt "release-artifacts/mapping_${VERSION}.txt"
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release-artifacts/*.apk
+          retention-days: 30
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-aab
+          path: release-artifacts/*.aab
+          retention-days: 30
+
+      - name: Upload mapping file
+        if: hashFiles('release-artifacts/mapping_*.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-mapping
+          path: release-artifacts/mapping_*.txt
+          retention-days: 90
+
+  create-github-release:
+    name: Create GitHub Release
+    needs: [version, build-android]
+    runs-on: ubuntu-latest
+    # Only create release on tag push or manual dispatch
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-files/
+
+      - name: Download AAB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-aab
+          path: release-files/
+
+      - name: Download mapping file
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: android-mapping
+          path: release-files/
+
+      - name: Generate changelog
+        id: changelog
+        run: |
+          echo "## What's Changed" > CHANGELOG.md
+          echo "" >> CHANGELOG.md
+          echo "### Android" >> CHANGELOG.md
+          echo "- ✅ APK build successful" >> CHANGELOG.md
+          echo "- ✅ AAB build successful for Play Store" >> CHANGELOG.md
+          echo "- 📱 Version: ${{ needs.version.outputs.version }}" >> CHANGELOG.md
+          echo "" >> CHANGELOG.md
+          echo "### Installation" >> CHANGELOG.md
+          echo "- **APK**: Download \`jetlag_mobile_${{ needs.version.outputs.version }}.apk\` for direct installation" >> CHANGELOG.md
+          echo "- **Play Store**: AAB will be deployed to Play Store if configured" >> CHANGELOG.md
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Jetlag Mobile v${{ needs.version.outputs.version }}"
+          tag_name: "v${{ needs.version.outputs.version }}"
+          body_path: CHANGELOG.md
+          files: release-files/*
+          draft: false
+          prerelease: ${{ contains(needs.version.outputs.version, '-') }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-to-playstore:
+    name: Deploy to Play Store
+    needs: [version, build-android]
+    runs-on: ubuntu-latest
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_playstore == true) || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
+    environment:
+      name: play-store
+      url: https://play.google.com/console
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download AAB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-aab
+          path: artifacts/
+
+      - name: Download mapping file
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: android-mapping
+          path: artifacts/
+
+      - name: Decode Play Store service account key
+        run: |
+          echo "${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_KEY }}" | base64 -d > service_account_key.json
+
+      - name: Determine Play Store track
+        id: track
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            TRACK="${{ github.event.inputs.track }}"
+          elif [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            TRACK="internal"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            if [[ "${{ needs.version.outputs.version }}" == *"-"* ]]; then
+              TRACK="beta"
+            else
+              TRACK="production"
+            fi
+          else
+            TRACK="internal"
+          fi
+          echo "track=$TRACK" >> $GITHUB_OUTPUT
+          echo "🚀 Deploying to track: $TRACK"
+
+      - name: Upload to Play Store (with mapping)
+        if: hashFiles('artifacts/mapping_*.txt') != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: service_account_key.json
+          packageName: com.jetlagcrew.mobile
+          releaseFiles: artifacts/jetlag_mobile_${{ needs.version.outputs.version }}.aab
+          track: ${{ steps.track.outputs.track }}
+          status: completed
+          releaseName: "v${{ needs.version.outputs.version }}"
+          mappingFile: artifacts/mapping_${{ needs.version.outputs.version }}.txt
+
+      - name: Upload to Play Store (no mapping)
+        if: hashFiles('artifacts/mapping_*.txt') == ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: service_account_key.json
+          packageName: com.jetlagcrew.mobile
+          releaseFiles: artifacts/jetlag_mobile_${{ needs.version.outputs.version }}.aab
+          track: ${{ steps.track.outputs.track }}
+          status: completed
+          releaseName: "v${{ needs.version.outputs.version }}"
+
+      - name: Clean up service account key
+        if: always()
+        run: |
+          rm -f service_account_key.json
+
+  notify-completion:
+    name: Notify Build Completion
+    needs: [version, build-android]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Build Summary
+        run: |
+          echo "## 🚀 Android Build & Release Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Version: ${{ needs.version.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Build Android | ${{ needs.build-android.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Build completed successfully!" >> $GITHUB_STEP_SUMMARY

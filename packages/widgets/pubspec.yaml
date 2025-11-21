@@ -1,0 +1,18 @@
+name: jetlag_widgets
+description: "Jetlag widgets package"
+version: 0.0.1
+environment:
+  sdk: ^3.5.4
+  flutter: ">=1.17.0"
+dependencies:
+  cached_network_image: ^3.4.1
+  flutter:
+    sdk: flutter
+  flutter_html: ^3.0.0
+  flutter_staggered_animations: ^1.1.1
+  sanitize_html: ^2.1.0
+  sentry_flutter: ^8.14.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

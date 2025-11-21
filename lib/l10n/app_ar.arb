@@ -1,0 +1,257 @@
+{
+  "@@locale": "ar",
+  
+  "appTitle": "جيت لاج كرو",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  
+  "home": "الرئيسية",
+  "@home": {
+    "description": "Title for the home screen"
+  },
+  
+  "dashboard": "لوحة التحكم",
+  "@dashboard": {
+    "description": "Label for the dashboard navigation item"
+  },
+  
+  "events": "الفعاليات",
+  "@events": {
+    "description": "Label for the events navigation item and title"
+  },
+  
+  "partner": "الشركاء",
+  "@partner": {
+    "description": "Label for the partner navigation item"
+  },
+  
+  "profile": "الملف الشخصي",
+  "@profile": {
+    "description": "Label for the profile navigation item"
+  },
+  
+  "retry": "إعادة المحاولة",
+  "@retry": {
+    "description": "Label for retry action button"
+  },
+  
+  "noEvents": "لا توجد فعاليات",
+  "@noEvents": {
+    "description": "Message shown when there are no events to display"
+  },
+  
+  "noInternetConnection": "لا يوجد اتصال بالإنترنت",
+  "@noInternetConnection": {
+    "description": "Message shown when there is no internet connection"
+  },
+  
+  "connectedToInternet": "متصل بالإنترنت",
+  "@connectedToInternet": {
+    "description": "Message shown when internet connection is restored"
+  },
+  
+  "errorLoadingEventDetails": "فشل في تحميل تفاصيل الفعالية.",
+  "@errorLoadingEventDetails": {
+    "description": "Error message shown when event details cannot be loaded"
+  },
+  
+  "errorLoadingDiscoEvents": "فشل في تحميل فعاليات الديسكو.",
+  "@errorLoadingDiscoEvents": {
+    "description": "Error message shown when disco events cannot be loaded"
+  },
+  
+  "errorLoadingPartnerEvents": "فشل في تحميل فعاليات الشركاء.",
+  "@errorLoadingPartnerEvents": {
+    "description": "Error message shown when partner events cannot be loaded"
+  },
+  
+  "errorLoadingContent": "فشل في تحميل بعض المحتوى",
+  "@errorLoadingContent": {
+    "description": "Generic error message for content loading failures"
+  },
+  
+  "refreshData": "تحديث البيانات",
+  "@refreshData": {
+    "description": "Tooltip for refresh button"
+  },
+  
+  "upcomingEvents": "الفعاليات القادمة",
+  "@upcomingEvents": {
+    "description": "Title for upcoming events section"
+  },
+  
+  "exclusiveEvents": "فعالياتك الحصرية",
+  "@exclusiveEvents": {
+    "description": "Title for exclusive events section"
+  },
+  
+  "exclusiveParties": "حفلاتك الحصرية",
+  "@exclusiveParties": {
+    "description": "Title for exclusive parties view"
+  },
+  
+  "exclusiveDeals": "عروضك الحصرية",
+  "@exclusiveDeals": {
+    "description": "Title for exclusive deals view"
+  },
+  
+  "bookNow": "احجز الآن",
+  "@bookNow": {
+    "description": "Label for booking button"
+  },
+  
+  "description": "الوصف",
+  "@description": {
+    "description": "Label for description section in event details"
+  },
+  
+  "pressBackToExit": "اضغط مرة أخرى للخروج",
+  "@pressBackToExit": {
+    "description": "Message shown when user presses back button"
+  },
+  
+  "ok": "موافق",
+  "@ok": {
+    "description": "Label for OK button"
+  },
+
+  "errorNetwork": "خطأ في الاتصال بالشبكة. يرجى التحقق من اتصالك بالإنترنت.",
+  "@errorNetwork": {
+    "description": "Error message for network connectivity issues"
+  },
+  
+  "errorConnectionTimeout": "انتهت مهلة الاتصال. يرجى التحقق من اتصالك بالإنترنت.",
+  "@errorConnectionTimeout": {
+    "description": "Error message for connection timeout"
+  },
+  
+  "errorBadRequest": "طلب غير صالح. يرجى التحقق من المدخلات.",
+  "@errorBadRequest": {
+    "description": "Error message for bad request (400)"
+  },
+  
+  "errorUnauthorized": "غير مصرح. يرجى تسجيل الدخول مرة أخرى.",
+  "@errorUnauthorized": {
+    "description": "Error message for unauthorized access (401)"
+  },
+  
+  "errorForbidden": "تم رفض الوصول. ليس لديك إذن للوصول إلى هذا المورد.",
+  "@errorForbidden": {
+    "description": "Error message for forbidden access (403)"
+  },
+  
+  "errorNotFound": "المورد غير موجود.",
+  "@errorNotFound": {
+    "description": "Error message for resource not found (404)"
+  },
+  
+  "errorServer": "خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
+  "@errorServer": {
+    "description": "Error message for server errors (5xx)"
+  },
+  
+  "errorUnexpectedResponse": "أعاد الخادم استجابة غير متوقعة.",
+  "@errorUnexpectedResponse": {
+    "description": "Error message for unexpected server response"
+  },
+  
+  "errorRequestCancelled": "تم إلغاء الطلب.",
+  "@errorRequestCancelled": {
+    "description": "Error message for cancelled requests"
+  },
+  
+  "errorUnexpected": "حدث خطأ غير متوقع: {message}",
+  "@errorUnexpected": {
+    "description": "Error message for unexpected errors",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "خطأ في الشبكة"
+      }
+    }
+  },
+  
+  "errorAuthenticationFailed": "فشلت المصادقة. يرجى التحقق من بيانات الاعتماد الخاصة بك.",
+  "@errorAuthenticationFailed": {
+    "description": "Error message for authentication failure"
+  },
+  
+  "errorSessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+  "@errorSessionExpired": {
+    "description": "Error message for expired session/token"
+  },
+  
+  "errorUserInfo": "خطأ في جلب معلومات المستخدم",
+  "@errorUserInfo": {
+    "description": "Error message for user information fetch failure"
+  },
+  
+  "errorLoadingEvents": "خطأ في تحميل الفعاليات",
+  "@errorLoadingEvents": {
+    "description": "Error message for events loading failure"
+  },
+  
+  "errorMembershipInfo": "خطأ في جلب معلومات العضوية",
+  "@errorMembershipInfo": {
+    "description": "Error message for membership information fetch failure"
+  },
+  
+  "errorInvalidData": "بيانات غير صالحة",
+  "@errorInvalidData": {
+    "description": "Error message for invalid input data validation"
+  },
+
+  "map": "خريطة",
+  "@map": {
+    "description": "Label for map view"
+  },
+  "loyaltyJetQueenDinners": "عشاءاتك الحصرية",
+  "@loyaltyJetQueenDinners": {
+    "description": "Title for loyalty program exclusive dinners section - Your Exclusive Dinners"
+  },
+  "dinners": "عشاءات",
+  "@dinners": {
+    "description": "Label for JetQueen exclusive dinners tab"
+  }
+  ,
+  "exploreEventsOnMap": "استكشف الفعاليات على الخريطة",
+  "@exploreEventsOnMap": {
+    "description": "Title for the map exploration section"
+  },
+  "ourExclusiveApprovedVenues": "مزايا بطاقتك",
+  "@ourExclusiveApprovedVenues": {
+    "description": "Title for sponsors/approved venues section - Your Card Benefits"
+  },
+  "myCard": "البطاقة",
+  "@myCard": {
+    "description": "Label for My Card navigation item"
+  },
+  "benefits": "المزايا",
+  "@benefits": {
+    "description": "Label for Benefits navigation item"
+  },
+  "loyalty": "الولاء",
+  "@loyalty": {
+    "description": "Label for Loyalty navigation item"
+  },
+  "parties": "الحفلات",
+  "@parties": {
+    "description": "Label for Parties navigation item"
+  },
+
+  "deleteAccountPageOpened": "فتح صفحة حذف الحساب",
+  "@deleteAccountPageOpened": {
+    "description": "Message shown when account deletion page is being opened"
+  },
+
+  "errorOpeningWebPage": "تعذر فتح صفحة الويب",
+  "@errorOpeningWebPage": {
+    "description": "Error message when web page cannot be opened"
+  },
+
+  "errorOpeningPage": "خطأ في فتح الصفحة: {error}",
+  "@errorOpeningPage": {
+    "description": "Error message when page opening fails with specific error"
+  }
+}

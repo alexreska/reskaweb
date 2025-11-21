@@ -1,0 +1,253 @@
+{
+  "@@locale": "en",
+  
+  "appTitle": "JetLag Crew",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  
+  "home": "Home",
+  "@home": {
+    "description": "Title for the home screen"
+  },
+  
+  "events": "Events",
+  "@events": {
+    "description": "Label for the events navigation item and title"
+  },
+  
+  "partner": "Partner",
+  "@partner": {
+    "description": "Label for the partner navigation item"
+  },
+  
+  "profile": "Profile",
+  "@profile": {
+    "description": "Label for the profile navigation item"
+  },
+  
+  "retry": "Retry",
+  "@retry": {
+    "description": "Label for retry action button"
+  },
+  
+  "noEvents": "No events",
+  "@noEvents": {
+    "description": "Message shown when there are no events to display"
+  },
+  
+  "noInternetConnection": "No internet connection",
+  "@noInternetConnection": {
+    "description": "Message shown when there is no internet connection"
+  },
+  
+  "connectedToInternet": "Connected to the internet",
+  "@connectedToInternet": {
+    "description": "Message shown when internet connection is restored"
+  },
+  
+  "errorLoadingEventDetails": "Failed to load event details.",
+  "@errorLoadingEventDetails": {
+    "description": "Error message shown when event details cannot be loaded"
+  },
+  
+  "errorLoadingDiscoEvents": "Failed to load disco events.",
+  "@errorLoadingDiscoEvents": {
+    "description": "Error message shown when disco events cannot be loaded"
+  },
+  
+  "errorLoadingPartnerEvents": "Failed to load partner events.",
+  "@errorLoadingPartnerEvents": {
+    "description": "Error message shown when partner events cannot be loaded"
+  },
+  
+  "errorLoadingContent": "Failed to load some content",
+  "@errorLoadingContent": {
+    "description": "Generic error message for content loading failures"
+  },
+  
+  "refreshData": "Refresh data",
+  "@refreshData": {
+    "description": "Tooltip for refresh button"
+  },
+  
+  "upcomingEvents": "Upcoming Events",
+  "@upcomingEvents": {
+    "description": "Title for upcoming events section"
+  },
+  
+  "loyaltyJetQueenDinners": "Your Exclusive Dinners",
+  "@loyaltyJetQueenDinners": {
+    "description": "Title for loyalty program exclusive dinners section"
+  },
+  
+  "exclusiveParties": "Your Exclusive Parties",
+  "@exclusiveParties": {
+    "description": "Title for exclusive parties view"
+  },
+  
+  "exclusiveDeals": "Your Exclusive Deals",
+  "@exclusiveDeals": {
+    "description": "Title for exclusive deals view"
+  },
+  
+  "bookNow": "Book a table",
+  "@bookNow": {
+    "description": "Label for booking button"
+  },
+  
+  "description": "Description",
+  "@description": {
+    "description": "Label for description section in event details"
+  },
+  
+  "pressBackToExit": "Press back again to exit",
+  "@pressBackToExit": {
+    "description": "Message shown when user presses back button"
+  },
+  
+  "ok": "OK",
+  "@ok": {
+    "description": "Label for OK button"
+  },
+
+  "errorNetwork": "Network connection error. Please check your internet connection.",
+  "@errorNetwork": {
+    "description": "Error message for network connectivity issues"
+  },
+  
+  "errorConnectionTimeout": "Connection timeout. Please check your internet connection.",
+  "@errorConnectionTimeout": {
+    "description": "Error message for connection timeout"
+  },
+  
+  "errorBadRequest": "Bad request. Please check your input.",
+  "@errorBadRequest": {
+    "description": "Error message for bad request (400)"
+  },
+  
+  "errorUnauthorized": "Unauthorized. Please log in again.",
+  "@errorUnauthorized": {
+    "description": "Error message for unauthorized access (401)"
+  },
+  
+  "errorForbidden": "Access denied. You do not have permission to access this resource.",
+  "@errorForbidden": {
+    "description": "Error message for forbidden access (403)"
+  },
+  
+  "errorNotFound": "Resource not found.",
+  "@errorNotFound": {
+    "description": "Error message for resource not found (404)"
+  },
+  
+  "errorServer": "Server error. Please try again later.",
+  "@errorServer": {
+    "description": "Error message for server errors (5xx)"
+  },
+  
+  "errorUnexpectedResponse": "Server returned an unexpected response.",
+  "@errorUnexpectedResponse": {
+    "description": "Error message for unexpected server response"
+  },
+  
+  "errorRequestCancelled": "Request was cancelled.",
+  "@errorRequestCancelled": {
+    "description": "Error message for cancelled requests"
+  },
+  
+  "errorUnexpected": "An unexpected error occurred: {message}",
+  "@errorUnexpected": {
+    "description": "Error message for unexpected errors",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  
+  "errorAuthenticationFailed": "Authentication failed. Please check your credentials.",
+  "@errorAuthenticationFailed": {
+    "description": "Error message for authentication failure"
+  },
+  
+  "errorSessionExpired": "Your session has expired. Please log in again.",
+  "@errorSessionExpired": {
+    "description": "Error message for expired session/token"
+  },
+  
+  "errorUserInfo": "Error fetching user information",
+  "@errorUserInfo": {
+    "description": "Error message for user information fetch failure"
+  },
+  
+  "errorLoadingEvents": "Error loading events",
+  "@errorLoadingEvents": {
+    "description": "Error message for events loading failure"
+  },
+  
+  "errorMembershipInfo": "Error fetching membership information",
+  "@errorMembershipInfo": {
+    "description": "Error message for membership information fetch failure"
+  },
+  
+  "errorInvalidData": "Invalid input data",
+  "@errorInvalidData": {
+    "description": "Error message for invalid input data validation"
+  },
+
+  "map": "Map",
+  "@map": {
+    "description": "Label for map view"
+  },
+  "dinners": "Dinners",
+  "@dinners": {
+    "description": "Label for JetQueen exclusive dinners tab"
+  },
+  "exploreEventsOnMap": "Explore Events on Map",
+  "@exploreEventsOnMap": {
+    "description": "Title for the map exploration section"
+  },
+  "ourExclusiveApprovedVenues": "Your Card Benefits",
+  "@ourExclusiveApprovedVenues": {
+    "description": "Title for sponsors/approved venues section"
+  },
+  "myCard": "Card",
+  "@myCard": {
+    "description": "Label for My Card navigation item"
+  },
+  "benefits": "Benefits",
+  "@benefits": {
+    "description": "Label for Benefits navigation item"
+  },
+  "loyalty": "Loyalty",
+  "@loyalty": {
+    "description": "Label for Loyalty navigation item"
+  },
+  "parties": "Parties",
+  "@parties": {
+    "description": "Label for Parties navigation item"
+  },
+
+  "deleteAccountPageOpened": "Opening account deletion page",
+  "@deleteAccountPageOpened": {
+    "description": "Message shown when account deletion page is being opened"
+  },
+
+  "errorOpeningWebPage": "Unable to open web page",
+  "@errorOpeningWebPage": {
+    "description": "Error message when web page cannot be opened"
+  },
+
+  "errorOpeningPage": "Error opening page: {error}",
+  "@errorOpeningPage": {
+    "description": "Error message when page opening fails with specific error",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Connection timeout"
+      }
+    }
+  }
+}

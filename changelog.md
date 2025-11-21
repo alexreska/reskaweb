@@ -1,0 +1,72 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## v1.1.1 — 2025-08-26
+
+### Type
+- feat: membership-based access control and Google Maps event map
+- refactor: scaffold rename and membership API migration
+- chore: analytics + token handling tweaks, version bump
+
+### Additions
+- Map feature
+  - Added Google Maps-based events map view: `lib/features/map/presentation/views/map_view.dart`.
+  - Added map styling helper for dark mode: `lib/features/map/presentation/map_style.dart`.
+  - Events are displayed as markers with info windows (title + date).
+
+- Membership and access control
+  - Introduced `MembershipLevel` enum and helper: `lib/features/memberships/domain/entities/membership_levels.dart`.
+  - Replaced numeric membership-ID gating with `MembershipLevel` values.
+  - Updated `MembershipOnly` widget to accept levels: `lib/features/memberships/presentation/widgets/membership_only.dart`.
+  - Added membership-aware scaffold (renamed):
+    `lib/features/memberships/presentation/widgets/membership_scaffold.dart` (was `shell_scaffold.dart`).
+
+- Routing & UI
+  - Routes updated to include a Map branch and membership-aware scaffold: `lib/configs/routes/routes.dart`.
+  - Home and sponsors/loyalty flows now respect membership level (examples: loyalty sections gated to `MembershipLevel.jetQueen`, partner/convenzioni allowed to `cabinKing` and `jetQueen`).
+  - Events list now includes a Map action button to open the map view.
+
+### Notes (behavioral / migration)
+- Membership model change
+  - Prior code used numeric membership IDs; after this release you must migrate imports/usages to the `MembershipLevel` enum and helper `getMembershipLevelFromId(...)`.
+  - Example: replace checks against membership ID `"4"` with `MembershipLevel.jetQueen`.
+
+- Navigation and visibility
+  - The bottom navigation is now membership-aware — some destinations may be hidden depending on the user's membership level. Routing includes redirects to prevent access to restricted destinations.
+
+### Deprecations
+- Internal rename
+  - `ShellScaffold` was renamed to `MembershipAwareShellScaffold` / file moved to
+    `lib/features/memberships/presentation/widgets/membership_scaffold.dart`.
+  - This is a breaking internal change; update imports accordingly.
+
+### Removals
+- No broad public API removals detected beyond the internal rename mentioned above.
+
+### Fixes & Improvements
+- Analytics & token handling
+  - PostHog configuration: reduced SDK debug logs and tuned flush settings (`flushAt` and `flushInterval`) to reduce noise in production.
+  - `JwtLocalService`: returns an empty string when no token is found instead of throwing — prevents unexpected exceptions and simplifies caller handling.
+  - `AuthInterceptor`: adjusted event naming to avoid tracking benign missing-token cases as exceptions.
+
+- Map UX
+  - Map controls tweaked (compass enabled, toolbar disabled; zoom/location controls adjusted) and map centered on first available event or Rome as fallback.
+
+### Security & Important Notes
+- API keys found in commits
+  - Commits touched `android/app/src/main/AndroidManifest.xml` and `ios/Runner/AppDelegate.swift` with what appear to be Google Maps API key strings. Do NOT commit real API keys to version control.
+  - Replace hard-coded keys with manifest placeholders, environment injection, or CI secret provisioning. Any keys present in the repository have been redacted from this changelog.
+
+### Migration / Upgrade Guide
+1. Update imports for the renamed scaffold and map view (`membership_scaffold.dart`, `map_view.dart`).
+2. Replace numeric membership-ID checks with `MembershipLevel` and use `getMembershipLevelFromId(...)` where membership data originates.
+3. Verify PostHog and JWT behavior in staging due to changed defaults (reduced SDK debug logging, token retrieval returns empty string when absent).
+4. Remove any committed API keys and configure platform-specific API keys via secure CI/deployment mechanisms.
+
+### Acknowledgements
+- Changes authored by Bernardo Forcillo (see commit history between 2025-08-23 and 2025-08-26).
+
+---
+
+Previous versions: see repository tags or release notes for older entries (v1.0.15 and earlier).

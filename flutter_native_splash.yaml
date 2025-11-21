@@ -1,0 +1,42 @@
+flutter_native_splash:
+  # Base colors (consider matching Material theme surface)
+  color: "#f9f9f9"
+  color_dark: "#131313"
+
+  # Use smaller, already optimized splash images instead of full marketing logos
+  # (previous files ~170KB appeared visually oversized). These ~22KB assets
+  # reduce memory + decode time and render at a more comfortable size.
+  image: "assets/splash-screen/android-splash-dark.png"
+  image_dark: "assets/splash-screen/android-splash.png"
+
+  # If you later export purpose‑built iOS/Android variants (with extra transparent padding)
+  # you can specify them separately:
+  # image_android: assets/splash-screen/logo-android.png
+  # image_ios: assets/splash-screen/logo-ios.png
+
+  # Android 12 specific (kept consistent so icon doesn't jump when transitioning)
+  android_12:
+    color: "#f9f9f9"
+    color_dark: "#131313"
+    image: "assets/splash-screen/android-splash-dark.png"
+    image_dark: "assets/splash-screen/android-splash.png"
+    # You can add a monochrome_icon if you ship an adaptive foreground-only shape later.
+    # icon_background_color: "#f9f9f9"
+
+  ios: true
+  android: true
+  web: true
+
+  # Layout / scaling
+  android_gravity: center            # (Alternative: center_crop, fill)
+  ios_content_mode: scaleAspectFit   # Avoids stretching; ensures padding respected
+  fullscreen: true                   # Hide status bar for clean splash
+
+  # Tips:
+  # - Keep final pixel width of logo ~40–55% of smallest device width with padding baked in.
+  # - Prefer transparent PNG with generous outer padding instead of relying on runtime scaling.
+  # - Run:  dart run flutter_native_splash:create  after changing this file.
+
+  # Optionally add a subtle brand mark at bottom while keeping a compact central glyph:
+  # branding: assets/brand/secondary-mark.png
+  # branding_mode: bottom
