@@ -1,17 +1,17 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:logger/logger.dart';
+import 'package:mobile/injected_container.dart';
 
 /// Network configuration optimized for Android emulators
 class EmulatorNetworkConfig {
   /// Check if running on Android emulator
   static bool get isEmulator {
     if (!Platform.isAndroid) {
-      assert(() {
-        // ignore: avoid_print
-        print('🔍 Platform detection: Not Android - ${Platform.operatingSystem}');
-        return true;
-      }());
+      if (kDebugMode) {
+        injector<Logger>().d('🔍 Platform detection: Not Android - ${Platform.operatingSystem}');
+      }
       return false;
     }
     
@@ -22,21 +22,14 @@ class EmulatorNetworkConfig {
     final model = Platform.environment['ANDROID_MODEL'] ?? '';
     final hardware = Platform.environment['ANDROID_HARDWARE'] ?? '';
     
-    assert(() {
-      // ignore: avoid_print
-      print('🔍 Environment variables:');
-      // ignore: avoid_print
-      print('   ANDROID_BRAND: $brand');
-      // ignore: avoid_print
-      print('   ANDROID_PRODUCT: $product');
-      // ignore: avoid_print
-      print('   ANDROID_DEVICE: $device');
-      // ignore: avoid_print
-      print('   ANDROID_MODEL: $model');
-      // ignore: avoid_print
-      print('   ANDROID_HARDWARE: $hardware');
-      return true;
-    }());
+    if (kDebugMode) {
+      injector<Logger>().d('🔍 Environment variables:');
+      injector<Logger>().d('   ANDROID_BRAND: $brand');
+      injector<Logger>().d('   ANDROID_PRODUCT: $product');
+      injector<Logger>().d('   ANDROID_DEVICE: $device');
+      injector<Logger>().d('   ANDROID_MODEL: $model');
+      injector<Logger>().d('   ANDROID_HARDWARE: $hardware');
+    }
     
     // More comprehensive emulator detection
     final isEmu = brand.toLowerCase().contains('generic') ||
@@ -55,11 +48,9 @@ class EmulatorNetworkConfig {
            model.toLowerCase().contains('gphone') ||
            device.toLowerCase().contains('gphone');
     
-    assert(() {
-      // ignore: avoid_print
-      print('🔍 Emulator detection result: $isEmu');
-      return true;
-    }());
+    if (kDebugMode) {
+      injector<Logger>().d('🔍 Emulator detection result: $isEmu');
+    }
     
     return isEmu;
   }
@@ -105,13 +96,9 @@ class EmulatorNetworkConfig {
   static BaseOptions getDioOptions() {
     // Force emulator settings in debug mode for testing
     if (kDebugMode || isEmulator) {
-      // Use debug logging instead of print for production
-      assert(() {
-        // This will only run in debug mode
-        // ignore: avoid_print
-        print('🔧 Debug/Emulator mode - Using emulator-optimized network settings');
-        return true;
-      }());
+      if (kDebugMode) {
+        injector<Logger>().d('🔧 Debug/Emulator mode - Using emulator-optimized network settings');
+      }
       return getEmulatorDioOptions();
     } else {
       return getStandardDioOptions();

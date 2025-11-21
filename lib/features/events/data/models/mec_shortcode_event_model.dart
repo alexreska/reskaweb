@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/foundation.dart';
+import 'package:logger/logger.dart';
 import 'package:mobile/features/events/domain/entities/mec_shortcode_event_entity.dart';
+import 'package:mobile/injected_container.dart';
 
 class MECShortCodeEventModel extends MECShortCodeEventEntity {
   const MECShortCodeEventModel({
@@ -610,7 +612,7 @@ DateTime? parseDateTime(
     return format.parse(dateTimeString);
   } catch (e) {
     if (kDebugMode) {
-      print('Error parsing date: $e');
+      injector<Logger>().e('Error parsing date: $e');
     }
     return null;
   }

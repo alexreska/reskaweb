@@ -18,9 +18,17 @@ All notable changes to this project will be documented in this file.
   - Added regression test suite (`test/core/network/auth_interceptor_test.dart`) to prevent hardcoded URLs from being reintroduced
   - This fix resolves **[CRITICAL-1]** and **[CRITICAL-3]** from the security audit
 
+- **[CRITICAL]** Replaced all `print()` statements with proper Logger usage
+  - Removed `print()` from `lib/core/network/emulator_network_config.dart` (8 occurrences)
+  - Removed `print()` from `lib/features/events/data/models/mec_shortcode_event_model.dart` (1 occurrence)
+  - All debug logging now uses `injector<Logger>().d()` for debug messages and `injector<Logger>().e()` for errors
+  - All logging is properly guarded with `if (kDebugMode)` to prevent execution in production builds
+  - This fix resolves **[CRITICAL-2]** from the security audit and improves COST_OPTIMIZER compliance
+
 ### Notes
 - All URL constants are now centralized in `lib/core/constants/endpoints.dart` for easier environment switching and maintenance
 - Test coverage increased from 1 test to 12 tests (11 new tests for URL constant validation)
+- Debug logging is now production-safe and won't impact performance or costs in release builds
 
 ## v1.1.1 — 2025-08-26
 
