@@ -79,5 +79,36 @@ void main() {
       
       verify(() => mockLogger.e(any<String>())).called(1);
     });
+
+    test('should return DataSuccess with empty string when token is empty', () async {
+      // Arrange
+      const emptyToken = '';
+      when(() => mockJwtLocalService.getToken()).thenAnswer((_) async => emptyToken);
+
+      // Act
+      final result = await getBearerTokenUseCase();
+
+      // Assert
+      expect(result, isA<DataSuccess<String>>());
+      expect(result.data, emptyToken);
+      verify(() => mockJwtLocalService.getToken()).called(1);
+      verify(() => mockLogger.i('Token retrieved successfully')).called(1);
+    });
+
+    test('should propagate DataFailed from repository', () async {
+      // Arrange
+      // Simulate repository returning DataFailed (which happens when getToken throws)
+      final exception = Exception('Storage access denied');
+      when(() => mockJwtLocalService.getToken()).thenThrow(exception);
+
+      // Act
+      final result = await getBearerTokenUseCase();
+
+      // Assert
+      expect(result, isA<DataFailed<String>>());
+      expect((result as DataFailed).exception?.message, contains('Not Authenticated'));
+      verify(() => mockJwtLocalService.getToken()).called(1);
+      verify(() => mockLogger.e(any<String>())).called(1);
+    });
   });
 }
