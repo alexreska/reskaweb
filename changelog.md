@@ -37,13 +37,14 @@ All notable changes to this project will be documented in this file.
 
 - **[FEATURE]** Initiated Domain Layer Test Coverage
   - Implemented unit tests for `GetBearerTokenUseCase` (`test/features/authentication/domain/usecases/get_bearer_token_use_case_test.dart`)
+  - Implemented unit tests for `AuthenticateUseCase` (`test/features/authentication/domain/usecases/authenticate_use_case_test.dart`)
   - Validated success and failure scenarios using `MockJwtLocalService`
   - This marks the beginning of resolving **[CRITICAL-4]** (Insufficient Test Coverage)
-  - Total test count: 22 tests
+  - Total test count: 25 tests
 
 ### Notes
 - All URL constants are now centralized in `lib/core/constants/endpoints.dart` for easier environment switching and maintenance
-- Test coverage progression: 1 test → 12 tests → 20 tests → 22 tests
+- Test coverage progression: 1 test → 12 tests → 20 tests → 22 tests → 25 tests
 - Debug logging is now production-safe and won't impact performance or costs in release builds
 - Mock infrastructure enables testing components in isolation without external dependencies
 - Active work on domain layer test implementation ([CRITICAL-4])
